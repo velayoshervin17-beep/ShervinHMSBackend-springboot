@@ -1,0 +1,26 @@
+# Never copy local environment/secrets into the image
+.env
+.env.*
+*.env
+*.pem
+*.key
+secrets/
+
+# Local git/build/IDE files
+.git
+.gitignore
+.gitattributes
+target/
+.mvn/
+mvnw
+mvnw.cmd
+.idea/
+.vscode/
+*.iml
+
+# Docs and local compose config
+HELP.md
+README.md
+CLAUDE.md
+compose.yaml
+docker-compose.yml
