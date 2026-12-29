@@ -79,8 +79,10 @@ public class SecurityConfig {
         csrfRepo.setCookieCustomizer(c -> c.sameSite(cookieSameSite).secure(cookieSecure || "None".equalsIgnoreCase(cookieSameSite)));
 
         // SPA handler (BREACH protection) like csrf().spa() but with our cookie settings.
+        // Pass the object itself so resolveCsrfTokenValue also uses XOR, matching the token we expose.
         CsrfTokenRequestAttributeHandler delegate = new XorCsrfTokenRequestAttributeHandler();
-        CsrfTokenRequestHandler spaHandler = delegate::handle;
+        delegate.setCsrfRequestAttributeName(null);
+        CsrfTokenRequestHandler spaHandler = delegate;
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 // The browser sends the session cookie by itself, so a change must also carry the X-XSRF-TOKEN header.
